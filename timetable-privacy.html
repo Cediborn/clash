@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy — Timetable — Unisphere</title>
+<link rel="icon" href="logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timetable-style.css">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem('unisphere_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch(e){}
+  })();
+</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="index.html" style="opacity:0.55; text-decoration:none; color:inherit; font-size:0.85rem;">&larr; Unisphere</a>
+    <a href="timetable-index.html" class="brand"><img src="logo_small.png" alt="" style="height:20px;"><span>Timetable</span></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="timetable-index.html">Build</a></li>
+    <li><a href="timetable-about.html">About</a></li>
+    <li><a href="timetable-privacy.html" class="active">Privacy</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-label="Light mode"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button>
+      <button type="button" data-theme-btn="dark" aria-label="Dark mode"><svg class="icon" viewBox="0 0 24 24"><path d="M20 14.2A8.5 8.5 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="prose">
+  <h1>Privacy — Timetable</h1>
+  <p class="updated">Last updated: July 2026</p>
+
+  <p>This module is client-side only. This policy is short because there isn't much to say.</p>
+
+  <h2>What we collect</h2>
+  <p>Nothing. There is no server behind this tool, no account system, and no analytics reporting your activity anywhere. Every course, group, session, and preference you enter stays on your device.</p>
+
+  <h2>What we store</h2>
+  <p>Your courses, groups, sessions, "full" markings, and ranking preferences are saved using your browser's local storage — never transmitted, synced, or visible to anyone else, including us. Clearing your browser data, switching browsers, or using private/incognito mode will remove it.</p>
+
+  <h2>A planned feature, noted now</h2>
+  <p>Uploading a timetable image or PDF for automatic extraction is planned. When it ships, any image/PDF you upload will be processed entirely in your browser (no image is sent to a server) — this page will be updated with the specifics before that feature goes live.</p>
+
+  <h2>Cookies</h2>
+  <p>None. No third-party tracking of any kind.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the "last updated" date above will change with it.</p>
+</div>
+
+<footer class="site-footer">
+  <span>ClashBoard — part of Unisphere.</span>
+  <span><a href="timetable-about.html">About</a> · <a href="timetable-index.html">Build</a> · <a href="index.html">Unisphere</a></span>
+</footer>
+
+<script src="theme.js"></script>
+</body>
+</html>

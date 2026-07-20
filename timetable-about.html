@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Timetable — Unisphere</title>
+<link rel="icon" href="logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timetable-style.css">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem('unisphere_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch(e){}
+  })();
+</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="index.html" style="opacity:0.55; text-decoration:none; color:inherit; font-size:0.85rem;">&larr; Unisphere</a>
+    <a href="timetable-index.html" class="brand"><img src="logo_small.png" alt="" style="height:20px;"><span>Timetable</span></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="timetable-index.html">Build</a></li>
+    <li><a href="timetable-about.html" class="active">About</a></li>
+    <li><a href="timetable-privacy.html">Privacy</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-label="Light mode"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button>
+      <button type="button" data-theme-btn="dark" aria-label="Dark mode"><svg class="icon" viewBox="0 0 24 24"><path d="M20 14.2A8.5 8.5 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="prose">
+  <h1>About Timetable</h1>
+  <p class="updated">Not a clash checker. A clash-free timetable generator.</p>
+
+  <p>Every course has several groups, each with its own day, time, and lecturer. Picking one group per course by hand, then discovering two of them overlap, then starting over, is how most students build a timetable. This module skips that: add every group each of your courses offers, and it works out every combination that doesn't clash — then ranks them by what you actually care about.</p>
+
+  <h2>How it works</h2>
+  <p>Add a course, then add each group it runs, then add that group's weekly session(s) — day, time, venue. Once your courses are in, set how much you care about fewer early classes, free Fridays, minimal gaps, a compact schedule, or a preferred time of day. Generate, and browse the ranked, clash-free options.</p>
+
+  <h2>Full groups</h2>
+  <p>If a group fills up, mark it full from any generated option. The generator looks for the next best alternative for just that course — keeping the rest of your timetable exactly as it was, wherever that's possible.</p>
+
+  <h2>Your data</h2>
+  <p>Everything — courses, groups, sessions, preferences — is saved to your browser only. See the <a href="timetable-privacy.html">privacy page</a> for the full detail.</p>
+
+  <h2>What's next</h2>
+  <p>Uploading a timetable image or PDF and auto-extracting courses/groups is planned, but OCR on arbitrary table layouts is never perfectly reliable — so it'll always come with a review step before anything is added. Save/compare across multiple generated options, and PDF/image export, are also on the way.</p>
+</div>
+
+<footer class="site-footer">
+  <span>ClashBoard — part of Unisphere.</span>
+  <span><a href="timetable-privacy.html">Privacy</a> · <a href="timetable-index.html">Build</a> · <a href="index.html">Unisphere</a></span>
+</footer>
+
+<script src="theme.js"></script>
+</body>
+</html>

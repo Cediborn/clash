@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timetable Generator — Unisphere</title>
+<meta name="description" content="Add your courses and their groups, and generate every clash-free timetable combination, ranked by what matters to you.">
+<link rel="icon" href="logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timetable-style.css">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem('unisphere_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch(e){}
+  })();
+</script>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="index.html" style="opacity:0.55; text-decoration:none; color:inherit; font-size:0.85rem;">&larr; Unisphere</a>
+    <a href="timetable-index.html" class="brand"><img src="logo_small.png" alt="" style="height:20px;"><span>Timetable</span></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="timetable-index.html" class="active">Build</a></li>
+    <li><a href="timetable-about.html">About</a></li>
+    <li><a href="timetable-privacy.html">Privacy</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-label="Light mode"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button>
+      <button type="button" data-theme-btn="dark" aria-label="Dark mode"><svg class="icon" viewBox="0 0 24 24"><path d="M20 14.2A8.5 8.5 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="module-header">
+  <div class="eyebrow-pill"><span class="dot-live"></span>Generates every clash-free option</div>
+  <h1>Stop picking one<br><span class="grad">timetable.</span> Generate them all.</h1>
+  <p class="sub">Add each course with all of its groups. ClashBoard finds every clash-free combination and ranks them by what actually matters to you.</p>
+</header>
+
+<section class="panel" id="builder">
+  <div class="section-head reveal">
+    <div class="kicker">Step 1</div>
+    <h2>Add your courses</h2>
+    <p>For each course, add every group offered, and each group's weekly session(s).</p>
+  </div>
+
+  <div class="builder-grid-tt reveal">
+    <div class="card">
+      <h3 class="sub-head"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15"/></svg>Add a course</h3>
+      <form id="addCourseForm">
+        <div class="field">
+          <label for="courseCode">Course code</label>
+          <input type="text" id="courseCode" name="code" list="courseCatalog" placeholder="e.g. MATH 122" required>
+          <datalist id="courseCatalog"></datalist>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-secondary">Add course</button>
+          <button type="button" id="loadSampleBtn" class="btn btn-ghost">Load sample</button>
+        </div>
+      </form>
+      <div style="margin-top:16px;">
+        <button type="button" id="clearAllBtn" class="btn btn-danger" style="width:100%; justify-content:center;">Clear everything</button>
+      </div>
+    </div>
+
+    <div id="courseBuilder" class="course-builder-list"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head reveal">
+    <div class="kicker">Step 2</div>
+    <h2>What matters to you?</h2>
+    <p>Weight each preference from 0 (ignore) to 10 (prioritize) — this shapes how options are ranked.</p>
+  </div>
+
+  <div class="card reveal weights-card">
+    <div class="weight-row">
+      <label for="w_earlyClasses">Fewer early classes</label>
+      <input type="range" id="w_earlyClasses" min="0" max="10" step="1">
+      <span class="weight-val" id="w_earlyClasses_val"></span>
+    </div>
+    <div class="weight-row">
+      <label for="w_freeFriday">Free Fridays</label>
+      <input type="range" id="w_freeFriday" min="0" max="10" step="1">
+      <span class="weight-val" id="w_freeFriday_val"></span>
+    </div>
+    <div class="weight-row">
+      <label for="w_minimalGaps">Minimal gaps between classes</label>
+      <input type="range" id="w_minimalGaps" min="0" max="10" step="1">
+      <span class="weight-val" id="w_minimalGaps_val"></span>
+    </div>
+    <div class="weight-row">
+      <label for="w_compact">Compact schedule (fewer days)</label>
+      <input type="range" id="w_compact" min="0" max="10" step="1">
+      <span class="weight-val" id="w_compact_val"></span>
+    </div>
+    <div class="weight-row">
+      <label for="w_preferredTime">Preferred time of day</label>
+      <input type="range" id="w_preferredTime" min="0" max="10" step="1">
+      <span class="weight-val" id="w_preferredTime_val"></span>
+    </div>
+    <div class="field" style="margin-top:6px;">
+      <label for="w_preferredWindow">Preference direction</label>
+      <select id="w_preferredWindow">
+        <option value="none">No preference</option>
+        <option value="morning">Prefer mornings</option>
+        <option value="afternoon">Prefer afternoons</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:28px;">
+    <button type="button" id="generateBtn" class="btn btn-primary btn-shimmer" style="padding:13px 28px; font-size:0.95rem;">Generate timetables<svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16M13 5.5L19.5 12 13 18.5"/></svg></button>
+  </div>
+</section>
+
+<section class="panel" id="results-anchor">
+  <div class="section-head reveal">
+    <div class="kicker">Step 3</div>
+    <h2>Your top options</h2>
+    <p>Browse ranked, clash-free combinations. Full group? Mark it and the best alternative slots in.</p>
+  </div>
+
+  <div class="results-pager" id="resultsPager"></div>
+  <div id="resultsWrap"></div>
+  <div class="notice" id="notice"></div>
+</section>
+
+<footer class="site-footer">
+  <span>ClashBoard — part of Unisphere.</span>
+  <span><a href="timetable-privacy.html">Privacy</a> · <a href="timetable-about.html">About</a> · <a href="index.html">Unisphere</a></span>
+</footer>
+
+<script src="timetable-courses-data.js"></script>
+<script src="timetable-script.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

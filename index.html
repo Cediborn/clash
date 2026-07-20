@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unisphere — Everything Uni, One Hub</title>
+<meta name="description" content="Unisphere is the all-in-one hub for university life: timetable clash checking, GPA tracking, an academic calendar, course resources, study groups, and reviews — all in one place.">
+<link rel="icon" href="logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem('unisphere_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch(e){}
+  })();
+</script>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
+
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">
+    <img src="logo_small.png" alt="Unisphere logo">
+    <span>Unisphere</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#modules" class="active">Modules</a></li>
+    <li><a href="timetable-index.html">Timetable</a></li>
+    <li><a href="gpa-index.html">GPA</a></li>
+    <li><a href="calendar-index.html">Calendar</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-label="Light mode"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button>
+      <button type="button" data-theme-btn="dark" aria-label="Dark mode"><svg class="icon" viewBox="0 0 24 24"><path d="M20 14.2A8.5 8.5 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg></button>
+    </div>
+    <button class="mobile-toggle" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow-pill"><span class="dot-live"></span>3 modules live — free, no signup</div>
+
+  <h1>One hub for<br><span class="grad">everything</span> uni.</h1>
+  <p class="sub">Timetable clashes, GPA tracking, key semester dates — Unisphere brings the tools every student juggles into a single, calm home base.</p>
+
+  <div class="cta-row">
+    <a href="#modules" class="btn btn-primary btn-shimmer">Explore modules<svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16M13 5.5L19.5 12 13 18.5"/></svg></a>
+    <a href="timetable-index.html" class="btn btn-secondary">Try the Generator</a>
+  </div>
+
+  <div class="preview-frame">
+    <div class="preview-chrome">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">unisphere.app/dashboard</div>
+    </div>
+    <div class="preview-body">
+      <div class="preview-stat-row">
+        <div class="preview-stat"><div class="k">CUMULATIVE GPA</div><div class="v">3.62</div></div>
+        <div class="preview-stat"><div class="k">CREDIT HOURS</div><div class="v">54</div></div>
+        <div class="preview-stat"><div class="k">NEXT DEADLINE</div><div class="v">12d</div></div>
+      </div>
+      <div class="preview-board">
+        <div class="preview-day"><div class="lbl">MON</div><div class="preview-chip">MATH 122<div class="t">9:30 AM</div></div></div>
+        <div class="preview-day"><div class="lbl">TUE</div><div class="preview-chip">STAT 112<div class="t">5:30 PM</div></div></div>
+        <div class="preview-day"><div class="lbl">WED</div><div class="preview-chip is-clash">STAT 111<div class="t">⚠ 10:30 AM</div></div><div class="preview-chip">DCIT 102<div class="t">3:30 PM</div></div></div>
+        <div class="preview-day"><div class="lbl">THU</div><div class="preview-chip">MATH 122<div class="t">9:30 AM</div></div></div>
+        <div class="preview-day"><div class="lbl">FRI</div><div class="preview-chip">MATH 126<div class="t">7:30 AM</div></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="panel" id="modules">
+  <div class="section-head reveal">
+    <div class="kicker">Modules</div>
+    <h2>Every module, one login</h2>
+    <p>Built one at a time — start with what's live, and check back as new modules ship.</p>
+  </div>
+
+  <div class="bento-grid">
+    <a href="timetable-index.html" class="module-card reveal span-4 is-featured">
+      <div class="top-row">
+        <div class="glyph"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg></div>
+        <span class="status-pill is-live"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>Live</span>
+      </div>
+      <h3>Timetable Generator</h3>
+      <p>Add every group for each course — get every clash-free combination, ranked by what matters to you. The module that started it all.</p>
+    </a>
+
+    <a href="gpa-index.html" class="module-card reveal span-2">
+      <div class="top-row">
+        <div class="glyph"><svg class="icon" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8 6.5h8M7.5 11h1.5M11.25 11h1.5M15 11h1.5M7.5 14.5h1.5M11.25 14.5h1.5M15 14.5h1.5"/></svg></div>
+        <span class="status-pill is-live"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>Live</span>
+      </div>
+      <h3>GPA Tracker</h3>
+      <p>Log grades by course, track cumulative GPA, and simulate next semester's targets.</p>
+    </a>
+
+    <a href="calendar-index.html" class="module-card reveal span-3">
+      <div class="top-row">
+        <div class="glyph"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg></div>
+        <span class="status-pill is-live"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>Live</span>
+      </div>
+      <h3>Academic Calendar</h3>
+      <p>Registration windows, exams, and add/drop deadlines — flagged against your timetable automatically.</p>
+    </a>
+
+    <div class="module-card reveal span-3">
+      <div class="top-row">
+        <div class="glyph"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6.5c-1.8-1.4-4.4-2-7-2v13c2.6 0 5.2.6 7 2 1.8-1.4 4.4-2 7-2v-13c-2.6 0-5.2.6-7 2Z"/><path d="M12 6.5v13"/></svg></div>
+        <span class="status-pill is-soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></svg>Coming soon</span>
+      </div>
+      <h3>Course Resource Vault</h3>
+      <p>Past questions, notes, and syllabi organized by course code.</p>
+    </div>
+
+    <div class="module-card reveal span-3">
+      <div class="top-row">
+        <div class="glyph"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 12c1.6.6 2.9 2 3.7 4.5"/></svg></div>
+        <span class="status-pill is-soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></svg>Coming soon</span>
+      </div>
+      <h3>Study Group Finder</h3>
+      <p>Post or join a study session, clash-checked against your own timetable automatically.</p>
+    </div>
+
+    <div class="module-card reveal span-3">
+      <div class="top-row">
+        <div class="glyph"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5l2.55 5.4 5.95.75-4.35 4.15 1.15 5.9L12 16.9l-5.3 2.8 1.15-5.9-4.35-4.15 5.95-.75Z"/></svg></div>
+        <span class="status-pill is-soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></svg>Coming soon</span>
+      </div>
+      <h3>Course Reviews</h3>
+      <p>Honest, anonymous notes on workload and teaching style from students who've taken it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="about">
+  <div class="section-head reveal">
+    <div class="kicker">Why Unisphere</div>
+    <h2>Why one hub</h2>
+    <p>Most student tools solve one problem and stop there. Unisphere started as a single timetable checker — it's growing into the place students open first, for everything else that comes with a semester.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>Unisphere — built for students, by a student.</span>
+  <span><a href="#">Privacy</a> · <a href="#about">About</a> · <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+
+<script src="theme.js"></script>
+</body>
+</html>
